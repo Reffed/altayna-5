@@ -1,0 +1,11 @@
+/* Вариант 5 «Светлая ночь»: ночь — на первом экране и в «островке» с ягодами, остальное светлое */
+.berries.tone-dark { border-radius: 40px; margin: 0 16px; overflow: hidden; }
+.hero .front svg path:first-child { fill: #2A3566; opacity: .7; }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--page)); }
+.story .stone img { filter: drop-shadow(0 30px 40px rgba(28,38,80,.18)); }
+/* тонкое созвездие-орнамент между светлыми разделами */
+.tone-light section.block + section.block::before { content: ''; position: absolute; top: 0; left: 50%; width: 140px; height: 18px; transform: translate(-50%, -50%); opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18'%3E%3Cpath d='M4 12 L36 5 L70 13 L104 4 L136 11' fill='none' stroke='%239C7220' stroke-width='.8'/%3E%3Cg fill='%239C7220'%3E%3Ccircle cx='4' cy='12' r='1.6'/%3E%3Ccircle cx='36' cy='5' r='2.2'/%3E%3Ccircle cx='70' cy='13' r='2.8'/%3E%3Ccircle cx='104' cy='4' r='2.2'/%3E%3Ccircle cx='136' cy='11' r='1.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.tone-light .berries + section.block::before, .tone-light section.block.berries::before { display: none; }
+@media (max-width: 560px) { .berries.tone-dark { margin: 0 8px; border-radius: 28px; } }
